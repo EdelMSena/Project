@@ -3,7 +3,6 @@ package api.network;
 import api.conceptual.PrimeFactor;
 import java.util.List;
 
-/** Turns prime factorizations into output text, one line per input number. */
 public class ResultFormatter {
 
     private static final String LINE_SEPARATOR = "\n";
@@ -16,7 +15,6 @@ public class ResultFormatter {
         return text.toString();
     }
 
-    /** Formats factors like "2^3*3^2*5"; the number 1 has no factors and gives "1". */
     private String formatOne(List<PrimeFactor> primeFactors) {
         if (primeFactors.isEmpty()) {
             return "1";

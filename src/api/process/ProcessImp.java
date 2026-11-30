@@ -7,14 +7,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
-/** Data storage component that reads and writes user-specified files. */
 public class ProcessImp implements DataStorageKey {
 
     public ProcessImp() {
 
     }
 
-    /** Reads the whole file named by the request and returns its contents. */
     @Override
     public ReadVal readStore(ReadVal read) {
         try {
@@ -26,9 +24,6 @@ public class ProcessImp implements DataStorageKey {
         }
     }
 
-    /**
-     * Writes the value to the requested file, replacing any existing content.
-     */
     @Override
     public void writeStore(StorageVal store) {
         try {

@@ -1,6 +1,5 @@
 package api.process;
 
-/** Text to write, along with the file path to write it to. */
 public class FileStorageVal implements StorageVal {
     private final String location;
     private final String value;

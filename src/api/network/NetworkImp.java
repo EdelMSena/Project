@@ -8,7 +8,6 @@ import api.process.FileReadVal;
 import api.process.FileStorageVal;
 import java.util.List;
 
-/** Coordination component: reads the input, computes, and writes the output. */
 public class NetworkImp implements InputSource {
     private final ComputeInputData computeInputData;
     private final DataStorageKey dataStorage;
@@ -28,13 +27,11 @@ public class NetworkImp implements InputSource {
         return new JobOutputResponse(JobStatus.SUCCESS);
     }
 
-    /** Asks the data storage component for the file contents and parses them. */
     private List<Integer> readNumbers(String inputPath) {
         String rawInput = dataStorage.readStore(new FileReadVal(inputPath)).getValue();
         return inputParser.parse(rawInput);
     }
 
-    /** Passes the numbers to the computation component and formats its answer. */
     private String computeOutputText(List<Integer> numbers) {
         // The FactorsLoading parameter is not needed by this computation.
         InputDataResponse response =
@@ -42,7 +39,6 @@ public class NetworkImp implements InputSource {
         return resultFormatter.formatAll(response.getFactorizations());
     }
 
-    /** Asks the data storage component to write the results. */
     private void writeOutput(String outputPath, String outputText) {
         dataStorage.writeStore(new FileStorageVal(outputPath, outputText));
     }
