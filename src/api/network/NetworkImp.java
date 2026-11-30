@@ -10,11 +10,11 @@ import java.util.List;
 
 public class NetworkImp implements InputSource {
     private final ComputeInputData computeInputData;
-    private final DataStorageKey dataStorage;
+    private final DataStorageKey dataStorage = new DataStorageKey();
     private final InputParser inputParser = new InputParser();
     private final ResultFormatter resultFormatter = new ResultFormatter();
 
-    public NetworkImp(ComputeInputData computeInputData, DataStorageKey dataStorage) {
+    public NetworkImp(ComputeInputData computeInputData) {
         this.computeInputData = computeInputData;
         this.dataStorage = dataStorage;
     }
@@ -33,7 +33,6 @@ public class NetworkImp implements InputSource {
     }
 
     private String computeOutputText(List<Integer> numbers) {
-        // The FactorsLoading parameter is not needed by this computation.
         InputDataResponse response =
                 computeInputData.getSourceDetails(new PrimeFactorRequest(numbers), null);
         return resultFormatter.formatAll(response.getFactorizations());
