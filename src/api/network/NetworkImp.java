@@ -10,11 +10,11 @@ import java.util.List;
 
 public class NetworkImp implements InputSource {
     private final ComputeInputData computeInputData;
-    private final DataStorageKey dataStorage = new DataStorageKey();
+    private final DataStorageKey dataStorage;
     private final InputParser inputParser = new InputParser();
     private final ResultFormatter resultFormatter = new ResultFormatter();
 
-    public NetworkImp(ComputeInputData computeInputData) {
+    public NetworkImp(ComputeInputData computeInputData, DataStorageKey dataStorage) {
         this.computeInputData = computeInputData;
         this.dataStorage = dataStorage;
     }
