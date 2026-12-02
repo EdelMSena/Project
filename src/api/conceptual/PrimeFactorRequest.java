@@ -1,17 +1,21 @@
 package api.conceptual;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class PrimeFactorRequest implements DataRequest {
-    private final List<Integer> numbers;
+    private final String input;
+    private final String outputLocation;
 
-    public PrimeFactorRequest(List<Integer> numbers) {
-        this.numbers = new ArrayList<>(numbers);
+    public PrimeFactorRequest(String input, String outputLocation) {
+        this.input = input;
+        this.outputLocation = outputLocation;
     }
 
     @Override
-    public List<Integer> getNumbers() {
-        return new ArrayList<>(numbers);
+    public String getInput() {
+        return input;
+    }
+
+    @Override
+    public String getOutputLocation() {
+        return outputLocation;
     }
 }

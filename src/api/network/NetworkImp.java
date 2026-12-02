@@ -1,44 +1,21 @@
 package api.network;
 
 import api.conceptual.ComputeInputData;
-import api.conceptual.InputDataResponse;
+import api.conceptual.DataRequest;
 import api.conceptual.PrimeFactorRequest;
-import api.process.DataStorageKey;
-import api.process.FileReadVal;
-import api.process.FileStorageVal;
-import java.util.List;
 
 public class NetworkImp implements InputSource {
     private final ComputeInputData computeInputData;
-    private final DataStorageKey dataStorage;
-    private final InputParser inputParser = new InputParser();
-    private final ResultFormatter resultFormatter = new ResultFormatter();
 
-    public NetworkImp(ComputeInputData computeInputData, DataStorageKey dataStorage) {
+    public NetworkImp(ComputeInputData computeInputData) {
         this.computeInputData = computeInputData;
-        this.dataStorage = dataStorage;
     }
 
     @Override
     public OutputResponse submitJob(Job job) {
-        List<Integer> numbers = readNumbers(job.getInputPath());
-        String outputText = computeOutputText(numbers);
-        writeOutput(job.getOutputPath(), outputText);
+        DataRequest request = new PrimeFactorRequest(job.getValue(), job.getOutputPath());
+        // The FactorsLoading parameter is not needed by this computation.
+        computeInputData.getSourceDetails(request, null);
         return new JobOutputResponse(JobStatus.SUCCESS);
-    }
-
-    private List<Integer> readNumbers(String inputPath) {
-        String rawInput = dataStorage.readStore(new FileReadVal(inputPath)).getValue();
-        return inputParser.parse(rawInput);
-    }
-
-    private String computeOutputText(List<Integer> numbers) {
-        InputDataResponse response =
-                computeInputData.getSourceDetails(new PrimeFactorRequest(numbers), null);
-        return resultFormatter.formatAll(response.getFactorizations());
-    }
-
-    private void writeOutput(String outputPath, String outputText) {
-        dataStorage.writeStore(new FileStorageVal(outputPath, outputText));
     }
 }
