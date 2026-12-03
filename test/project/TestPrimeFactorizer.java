@@ -22,7 +22,6 @@ public class TestPrimeFactorizer {
 
     @Test
     public void testLeftoverPrimeAfterLoopIsIncluded() {
-        // 14 = 2 * 7: the loop stops after 2, so the 7 is picked up by the leftover check
         assertFactors(primeFactorizer.findPrimeFactors(14), 2, 1, 7, 1);
     }
 
@@ -33,13 +32,11 @@ public class TestPrimeFactorizer {
 
     @Test
     public void testRepeatedFactorsAreCounted() {
-        // 360 = 2^3 * 3^2 * 5
         assertFactors(primeFactorizer.findPrimeFactors(360), 2, 3, 3, 2, 5, 1);
     }
 
     @Test
     public void testLargestIntegerDoesNotOverflow() {
-        // Integer.MAX_VALUE is prime, so the loop runs as far as it ever will
         assertFactors(primeFactorizer.findPrimeFactors(Integer.MAX_VALUE), Integer.MAX_VALUE, 1);
     }
 
@@ -49,7 +46,6 @@ public class TestPrimeFactorizer {
                 () -> primeFactorizer.findPrimeFactors(0));
     }
 
-    /** Checks the factors against alternating (prime, timesUsed) pairs, in order. */
     private void assertFactors(List<PrimeFactor> actual, int... expectedPrimesAndCounts) {
         Assertions.assertEquals(expectedPrimesAndCounts.length / 2, actual.size());
         for (int i = 0; i < actual.size(); i++) {
