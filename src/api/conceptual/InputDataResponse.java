@@ -1,5 +1,7 @@
 package api.conceptual;
 
-public interface InputDataResponse {
+import java.util.List;
 
+public interface InputDataResponse {
+    List<List<PrimeFactor>> getFactorizations();
 }

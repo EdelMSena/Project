@@ -30,9 +30,8 @@ public class TestInMemoryDataStoreAPI implements DataStorageKey {
     }
 
     @Override
-    public StorageVal writeStore(StorageVal value) {
+    public void writeStore(StorageVal value) {
         outputValues.add(value.getValue());
-        return value;
     }
 
     public List<String> getOutputValues() {
