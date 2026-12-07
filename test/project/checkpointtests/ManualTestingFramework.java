@@ -40,9 +40,9 @@ public class ManualTestingFramework {
         }
 
         @Override
-        public void writeStore(StorageVal store) {
+        public StorageVal writeStore(StorageVal store) {
             String delimitedText = store.getValue().replace("\n", delimiter);
-            fileStore.writeStore(new FileStorageVal(store.getLocation(), delimitedText));
+            return fileStore.writeStore(new FileStorageVal(store.getLocation(), delimitedText));
         }
     }
 }

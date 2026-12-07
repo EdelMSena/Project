@@ -8,7 +8,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-/** Test-only in-memory implementation of the process/data-store API. */
 public class TestInMemoryDataStoreAPI implements DataStorageKey {
     private final List<String> inputValues;
     private final List<String> outputValues = new ArrayList<>();
@@ -30,10 +29,10 @@ public class TestInMemoryDataStoreAPI implements DataStorageKey {
     }
 
     @Override
-    public void writeStore(StorageVal value) {
+    public StorageVal writeStore(StorageVal value) {
         outputValues.add(value.getValue());
+        return value;
     }
-
     public List<String> getOutputValues() {
         return new ArrayList<>(outputValues);
     }
