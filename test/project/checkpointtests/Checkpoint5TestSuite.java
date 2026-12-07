@@ -13,6 +13,7 @@ public class Checkpoint5TestSuite {
     public void testFileWritten() throws Exception {
         Path inputPath = Paths.get(ManualTestingFramework.INPUT);
         Files.deleteIfExists(inputPath);
+
         
         ManualTestingFramework.main(new String[] {});
     }
