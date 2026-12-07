@@ -3,6 +3,7 @@ package api.conceptual;
 import api.process.DataStorageKey;
 import api.process.FileReadVal;
 import api.process.FileStorageVal;
+import api.process.ReadVal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,18 +21,41 @@ public class ConceptualImp implements ComputeInputData {
     public InputDataResponse getSourceDetails(
             DataRequest dataRequest,
             FactorsLoading factors) {
-        String rawInput = loadRawInput(dataRequest.getInput());
-        List<Integer> numbers = inputParser.parse(rawInput);
-        List<List<PrimeFactor>> factorizations = factorAll(numbers);
-        writeResults(dataRequest.getOutputLocation(), factorizations);
-        return new PrimeFactorResponse(factorizations);
+        try {
+            if (dataStorageKey == null || !isValidRequest(dataRequest)) {
+                return PrimeFactorResponse.failure();
+            }
+            String rawInput = loadRawInput(dataRequest.getInput());
+            if (rawInput == null) {
+                return PrimeFactorResponse.failure();
+            }
+            List<Integer> numbers = inputParser.parse(rawInput);
+            List<List<PrimeFactor>> factorizations = factorAll(numbers);
+            if (!writeResults(dataRequest.getOutputLocation(), factorizations)) {
+                return PrimeFactorResponse.failure();
+            }
+            return new PrimeFactorResponse(factorizations);
+        } catch (RuntimeException e) {
+            return PrimeFactorResponse.failure();
+        }
+    }
+
+    private boolean isValidRequest(DataRequest dataRequest) {
+        return dataRequest != null
+                && !isBlank(dataRequest.getInput())
+                && !isBlank(dataRequest.getOutputLocation());
+    }
+
+    private boolean isBlank(String text) {
+        return text == null || text.trim().isEmpty();
     }
 
     private String loadRawInput(String input) {
         if (inputParser.containsOnlyNumbers(input)) {
             return input;
         }
-        return dataStorageKey.readStore(new FileReadVal(input)).getValue();
+        ReadVal read = dataStorageKey.readStore(new FileReadVal(input));
+        return read == null ? null : read.getValue();
     }
 
     private List<List<PrimeFactor>> factorAll(List<Integer> numbers) {
@@ -42,8 +66,8 @@ public class ConceptualImp implements ComputeInputData {
         return factorizations;
     }
 
-    private void writeResults(String outputLocation, List<List<PrimeFactor>> factorizations) {
+    private boolean writeResults(String outputLocation, List<List<PrimeFactor>> factorizations) {
         String outputText = resultFormatter.formatAll(factorizations);
-        dataStorageKey.writeStore(new FileStorageVal(outputLocation, outputText));
+        return dataStorageKey.writeStore(new FileStorageVal(outputLocation, outputText)) != null;
     }
 }
