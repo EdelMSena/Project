@@ -30,5 +30,11 @@ Example 3:
     input 7
     output 7
 
+## Threading
+`MultiThreadedNetworkImp` runs calls to the computation component on a fixed pool of
+**8 threads** (`MultiThreadedNetworkImp.MAX_THREADS`). Factoring is CPU-bound and each job
+also does file I/O, so 8 keeps typical machines busy without creating many more threads
+than cores. Results from `submitJobs` are always returned in the same order as the jobs.
+
 ## Image
-![alt text](image.png)
+![compute_engine_architecture.png](../../Downloads/compute_engine_architecture.png)
