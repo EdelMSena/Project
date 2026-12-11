@@ -53,14 +53,12 @@ public class TestInputValidation {
     @Test
     public void testBlankInputIsRejected() {
         Assertions.assertFalse(conceptualImp
-                .getSourceDetails(new PrimeFactorRequest(" ", "out.txt"), null).isSuccess());
-    }
+                .getSourceDetails(new PrimeFactorRequest(" ", "out.txt", ","), null).isSuccess());    }
 
     @Test
     public void testZeroIsRejected() {
         Assertions.assertFalse(conceptualImp
-                .getSourceDetails(new PrimeFactorRequest("0", "out.txt"), null).isSuccess());
-    }
+                .getSourceDetails(new PrimeFactorRequest("0", "out.txt", ","), null).isSuccess());    }
 
     // ---- data storage component (ProcessImp) ----
 

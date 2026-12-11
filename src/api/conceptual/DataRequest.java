@@ -5,4 +5,6 @@ public interface DataRequest {
     String getInput();
 
     String getOutputLocation();
+
+    String getDelimiter();
 }

@@ -31,7 +31,7 @@ public class ConceptualImp implements ComputeInputData {
             }
             List<Integer> numbers = inputParser.parse(rawInput);
             List<List<PrimeFactor>> factorizations = factorAll(numbers);
-            if (!writeResults(dataRequest.getOutputLocation(), factorizations)) {
+            if (!writeResults(dataRequest.getOutputLocation(), dataRequest.getDelimiter(), factorizations)) {
                 return PrimeFactorResponse.failure();
             }
             return new PrimeFactorResponse(factorizations);
@@ -43,7 +43,8 @@ public class ConceptualImp implements ComputeInputData {
     private boolean isValidRequest(DataRequest dataRequest) {
         return dataRequest != null
                 && !isBlank(dataRequest.getInput())
-                && !isBlank(dataRequest.getOutputLocation());
+                && !isBlank(dataRequest.getOutputLocation())
+                && !isBlank(dataRequest.getDelimiter());
     }
 
     private boolean isBlank(String text) {
@@ -66,8 +67,11 @@ public class ConceptualImp implements ComputeInputData {
         return factorizations;
     }
 
-    private boolean writeResults(String outputLocation, List<List<PrimeFactor>> factorizations) {
-        String outputText = resultFormatter.formatAll(factorizations);
+    private boolean writeResults(
+            String outputLocation,
+            String delimiter,
+            List<List<PrimeFactor>> factorizations) {
+        String outputText = resultFormatter.formatAll(factorizations, delimiter);
         return dataStorageKey.writeStore(new FileStorageVal(outputLocation, outputText)) != null;
     }
 }
