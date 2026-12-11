@@ -5,15 +5,14 @@ import java.util.List;
 
 public class ResultFormatter {
 
-    private static final String LINE_SEPARATOR = "\n";
     private static final String FACTOR_SEPARATOR = "*";
 
-    public String formatAll(List<List<PrimeFactor>> factorizations) {
-        List<String> lines = new ArrayList<>();
+    public String formatAll(List<List<PrimeFactor>> factorizations, String delimiter) {
+        List<String> results = new ArrayList<>();
         for (List<PrimeFactor> primeFactors : factorizations) {
-            lines.add(formatOne(primeFactors));
+            results.add(formatOne(primeFactors));
         }
-        return String.join(LINE_SEPARATOR, lines);
+        return String.join(delimiter, results);
     }
 
     private String formatOne(List<PrimeFactor> primeFactors) {
