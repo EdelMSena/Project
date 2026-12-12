@@ -36,5 +36,7 @@ Example 3:
 also does file I/O, so 8 keeps typical machines busy without creating many more threads
 than cores. Results from `submitJobs` are always returned in the same order as the jobs.
 
+compute server 50051, data store 50052
+
 ## Image
 ![compute_engine_architecture.png](../../Downloads/compute_engine_architecture.png)
