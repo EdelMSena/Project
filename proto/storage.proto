@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package storage;
+
+option java_multiple_files = true;
+option java_package = "api.generated";
+
+service DataStorageService {
+  rpc Read (ReadRequest) returns (ReadResponse);
+  rpc Write (WriteRequest) returns (WriteResponse);
+}
+
+message ReadRequest {
+  string location = 1;
+}
+
+message ReadResponse {
+  bool success = 1;
+  string contents = 2;
+}
+
+message WriteRequest {
+  string location = 1;
+  string contents = 2;
+}
+
+message WriteResponse {
+  bool success = 1;
+}
