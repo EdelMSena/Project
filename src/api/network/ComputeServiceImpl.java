@@ -25,7 +25,7 @@ public class ComputeServiceImpl extends ComputeServiceGrpc.ComputeServiceImplBas
             responseObserver.onNext(JobResponse.newBuilder().setStatus(status).build());
             responseObserver.onCompleted();
         } catch (RuntimeException e) {
-
+            //also something
         }
     }
 

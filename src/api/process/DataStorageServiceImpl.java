@@ -45,6 +45,7 @@ public class DataStorageServiceImpl extends DataStorageServiceGrpc.DataStorageSe
             responseObserver.onNext(response);
             responseObserver.onCompleted();
         } catch (RuntimeException e) {
+            //something
         }
     }
 }
