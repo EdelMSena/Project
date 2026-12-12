@@ -1,12 +1,23 @@
-apply plugin: 'java'
-apply plugin: 'eclipse'
+plugins {
+	id 'java'
+	id 'eclipse'
+	id 'com.google.protobuf' version '0.9.4'
+}
 
 eclipse.project.name = 'software eng'
+
+def grpcVersion = '1.62.2'
+def protobufVersion = '3.25.5'
 
 sourceSets {
 	main {
 		java {
-			srcDirs = ['src']
+			srcDirs = ['src',
+					   "${buildDir}/generated/source/proto/main/java",
+					   "${buildDir}/generated/source/proto/main/grpc"]
+		}
+		proto {
+			srcDir 'proto'
 		}
 	}
 	test {
@@ -25,8 +36,41 @@ dependencies {
 	testImplementation('org.mockito:mockito-core:5.10.0')
 	implementation('com.google.code.gson:gson:2.13.1')
 	testImplementation('fr.inria.gforge.spoon:spoon-core:10.4.0')
+
+	implementation "io.grpc:grpc-netty-shaded:${grpcVersion}"
+	implementation "io.grpc:grpc-protobuf:${grpcVersion}"
+	implementation "io.grpc:grpc-stub:${grpcVersion}"
+	implementation "com.google.protobuf:protobuf-java:${protobufVersion}"
+	compileOnly 'org.apache.tomcat:annotations-api:6.0.53'
+	testCompileOnly 'org.apache.tomcat:annotations-api:6.0.53'
+}
+
+protobuf {
+	protoc { artifact = "com.google.protobuf:protoc:${protobufVersion}" }
+	plugins { grpc { artifact = "io.grpc:protoc-gen-grpc-java:${grpcVersion}" } }
+	generateProtoTasks { all()*.plugins { grpc {} } }
+}
+
+tasks.named('compileJava') {
+	dependsOn 'generateProto'
 }
 
 test {
 	useJUnitPlatform()
+}
+
+tasks.register('runDataStore', JavaExec) {
+	classpath = sourceSets.main.runtimeClasspath
+	mainClass = 'api.process.DataStoreServerMain'
+}
+
+tasks.register('runComputeServer', JavaExec) {
+	classpath = sourceSets.main.runtimeClasspath
+	mainClass = 'api.network.ComputeServerMain'
+}
+
+tasks.register('runClient', JavaExec) {
+	classpath = sourceSets.main.runtimeClasspath
+	mainClass = 'client.ComputeClient'
+	standardInput = System.in
 }

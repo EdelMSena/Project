@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package compute;
+
+option java_multiple_files = true;
+option java_package = "api.generated";
+
+service ComputeService {
+  rpc SubmitJob (JobRequest) returns (JobResponse);
+}
+
+message JobRequest {
+  // Numbers to factor (e.g. "360" or "1,15,10"), or the path of a file of numbers
+  string value = 1;
+  string output_path = 2;
+  // Empty means "use the default delimiter"
+  string delimiter = 3;
+}
+
+enum ResultStatus {
+  RESULT_STATUS_UNSPECIFIED = 0;
+  SUCCESS = 1;
+  FAILURE = 2;
+}
+
+message JobResponse {
+  ResultStatus status = 1;
+}
